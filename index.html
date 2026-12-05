@@ -46,12 +46,20 @@ textarea.ed{font-family:ui-monospace,monospace;font-size:13px;min-height:160px}
 .pl{fill:none;stroke:var(--ac);stroke-width:2;stroke-linejoin:round;opacity:.85}
 ruby rt{font-size:.5em;font-weight:400;color:var(--sub)}
 .tabs button{font-size:13px}
+
+.tw{overflow-x:auto;margin:6px 0}
+.tb{border-collapse:collapse;font-size:13px}
+.tb th,.tb td{border:1px solid var(--bd);padding:4px 8px;white-space:nowrap;text-align:center}
+.tb th{background:var(--acbg);font-weight:600}
+.tb td:first-child,.tb th:first-child{position:sticky;left:0;z-index:1}
+.tb .chip{margin:1px}
+.tabs button{font-size:12px;padding:8px 0}
 </style>
 </head>
 <body>
 <div class="w">
 <h1>ツボ逆引き<button id="rbt" class="chip" style="float:right;font-size:12px;padding:2px 10px"></button></h1>
-<div class="tabs"><button data-t="1" class="on">症状</button><button data-t="2">証</button><button data-t="3">経穴</button><button data-t="4">流注</button><button data-t="5">編集</button></div>
+<div class="tabs"><button data-t="1" class="on">症状</button><button data-t="2">証</button><button data-t="3">経穴</button><button data-t="4">流注</button><button data-t="5">理論</button><button data-t="6">編集</button></div>
 <input id="q" type="search" placeholder="症状を入力(例: かたこり、ずつう)">
 <div id="main"></div>
 <p class="note">たたき台データです。位置・対応は必ずご自身の知識で確認・修正してください。</p>
@@ -1020,6 +1028,59 @@ COPDの呼吸困難|腎不納気,肺脾気虚,痰濁阻肺,肺気虚,心気虚
 夏バテ|気陰両虚,脾気虚,湿熱,寒湿,気血両虚
 長引く咳|肺陰虚,肺気虚,痰濁阻肺,風寒犯肺,肺脾気虚
 脱毛・薄毛|腎精不足,血虚,肝腎陰虚,気滞血瘀,肝鬱気滞`;
+D.nj=`肝鬱気滞|LR:実|
+肝陽上亢|LR:実,KI:虚|本虚標実のため、腎陰虚を伴う場合は腎も補います。
+脾気虚|SP:虚|
+痰湿|SP:虚|脾虚による湿(脾虚湿盛)が多く、実を瀉す前にまず脾を補います。
+腎陽虚|KI:虚|
+腎陰虚|KI:虚|
+血虚|LR:虚|心の血虚には心、脾の血虚には脾も補います。
+血瘀|LR:実|停滞する経に応じて、痛む経を取る(以経取之)方法も併用します。
+心脾両虚|HT:虚,SP:虚|
+風寒外感|LU:実|
+肺気虚|LU:虚|
+肝火上炎|LR:実|
+肝胃不和|LR:実,ST:虚|肝の実と胃の虚を併せて診ます。
+脾腎陽虚|SP:虚,KI:虚|
+気血両虚|SP:虚,HT:虚|
+心火亢盛|HT:実|古典では邪を心包経が代わって受けるとされ、心包経(大陵)で代替します。
+湿熱|SP:実|
+寒湿|SP:虚|寒には灸を併用します。
+風熱外感|LU:実|
+肺陰虚|LU:虚|
+胃陰虚|ST:虚|
+肝腎陰虚|LR:虚,KI:虚|
+心腎不交|HT:実,KI:虚|心実は心包経(大陵)で代替することがあります。
+心気虚|HT:虚|
+脾胃虚寒|SP:虚,ST:虚|寒には灸を併用します。
+食積|ST:実|
+痰熱|ST:実|病位が肺にある場合は肺実として扱います。
+肝血虚|LR:虚|
+肺脾気虚|LU:虚,SP:虚|
+衛気不固|LU:虚|
+気虚血瘀|SP:虚|血瘀の停滞する経は、以経取之を併用します。
+風寒湿痺|*:経|痛む経絡を以て取ります(以経取之)。
+熱痺|*:経|痛む経絡を以て取ります(以経取之)。
+陰虚火旺|KI:虚,HT:実|心実は心包経(大陵)で代替することがあります。
+肝脾不和|LR:実,SP:虚|
+胃熱|ST:実|
+膀胱湿熱|BL:実|
+腎気不固|KI:虚|
+気滞血瘀|LR:実|
+風寒犯肺|LU:実|
+痰濁阻肺|LU:実|脾虚を伴う場合は脾も補います。
+脾不統血|SP:虚|
+気陰両虚|SP:虚,LU:虚|
+腎精不足|KI:虚|
+肝風内動|LR:実|肝血虚・腎陰虚による場合は、肝・腎を補います。
+水湿内停|SP:虚,KI:虚|
+少陽枢機不利|GB:実|
+営衛不和|*:経|表証として、病んでいる経を以て取ります(以経取之)。
+気逆|ST:実|
+中気下陥|SP:虚|
+腎不納気|KI:虚,LU:虚|
+寒凝胞宮|KI:虚,LR:虚|腹部や下肢の冷えには灸を併用します。
+心血瘀阻|HT:実|心包経(大陵)で代替します。`;
 // 図の座標: 名 面(f前/b後) 正中からの距離 y
 const CO={};
 `百会 f 0 6
@@ -1406,9 +1467,9 @@ const CO={};
 消濼 b 41.8 70
 臑会 b 42.4 65`.split("\n").forEach(l=>{const a=l.trim().split(" ");if(a.length==4)(CO[a[0]]=CO[a[0]]||[]).push([a[1],+a[2],+a[3]])});
 const MER={LU:"肺経",LI:"大腸経",ST:"胃経",SP:"脾経",HT:"心経",SI:"小腸経",BL:"膀胱経",KI:"腎経",PC:"心包経",TE:"三焦経",GB:"胆経",LR:"肝経",GV:"督脈",CV:"任脈",EX:"奇穴"};
-let PT,SY,ZH,TG,DP,CP,ZM,cur;
+let PT,SY,ZH,TG,DP,CP,ZM,NJ,cur;
 const L=k=>cur[k].split("\n").map(s=>s.trim()).filter(Boolean);
-function parse(){PT={};TG={};DP=L("dp").map(grp);CP=L("cp").map(grp);ZM={};L("zm").forEach(l=>{const a=l.split("|");ZM[a[0]]=(a[1]||"").split(",").filter(Boolean)});
+function parse(){PT={};TG={};NJ={};L("nj").forEach(l=>{const a=l.split("|");NJ[a[0]]={t:(a[1]||"").split(",").filter(Boolean).map(x=>x.split(":")),n:a[2]||""}});DP=L("dp").map(grp);CP=L("cp").map(grp);ZM={};L("zm").forEach(l=>{const a=l.split("|");ZM[a[0]]=(a[1]||"").split(",").filter(Boolean)});
  L("pt").forEach(l=>{const a=l.split("|");PT[a[0]]={n:a[0],r:a[1]||"",c:a[2]||"",loc:a[3]||"",note:a[4]||""}});
  L("tg").forEach(l=>{const a=l.split("|");TG[a[0]]=a[1]||""});
  SY=L("sy").map(l=>{const a=l.split("|");return{n:a[0],syn:a[1]||"",who:a[4]||"",wn:a[5]||"",pts:(a[2]||"").split(",").filter(Boolean),sets:(a[3]||"").split(";").filter(Boolean).map(s=>{const b=s.split(":");return{n:b[0],p:(b[1]||"").split("+").filter(Boolean),aim:b[2]||""}})}});
@@ -1439,7 +1500,7 @@ function body(pts,paths){
 const adjH=p=>{const m=p.c.match(/^([A-Z]+)(\d+)$/);if(!m)return"";const f=k=>Object.values(PT).find(x=>x.c==m[1]+k);const a=f(+m[2]-1),b=f(+m[2]+1);return`<h2>同じ経絡の前後(${mer(p.c)})</h2><div class="chips">${[a,b].filter(Boolean).map(x=>`<button class="chip" data-p="${x.n}">${x===a?"‹ ":""}${x.n} ${x.c}${x===b?" ›":""}</button>`).join("")}<button class="chip" data-mm="${m[1]}">経絡の一覧</button></div>`};
 const whoH=s=>(s.who?`<div class="chips"><span class="tag" style="margin:0">WHO分類 ${WL[s.who]}</span></div>`:"")+(s.wn?`<div class="warn">⚠ ${s.wn}</div>`:"")+(s.who?`<div class="sub">※WHO(2003)の臨床試験レビュー(1998年頃までの報告)による分類です。取穴は一般的な教科書的選択であり、効果を保証するものではありません。</div>`:"");
 
-const RB={"眩暈": "めまい", "痙攣": "けいれん", "刺鍼": "ししん", "鍼灸": "しんきゅう", "臍": "へそ", "兪": "ゆ", "棘": "きょく", "脾": "ひ", "髎": "りょう", "脘": "かん", "窩": "か", "腱": "けん", "橈": "とう", "郄": "げき", "膀": "ぼう", "胱": "こう", "趾": "し", "痰": "たん", "翳": "えい", "膻": "だん", "痺": "ひ", "崑": "こん", "崙": "ろん", "鍼": "しん", "滎": "えい", "腋": "えき", "脛": "けい", "腓": "ひ", "攅": "さん", "犢": "とく", "膈": "かく", "肓": "こう", "喘": "ぜん", "顆": "か", "臑": "じゅ", "夾": "きょう", "悸": "き", "髃": "ぐう", "墟": "きょ", "疝": "せん", "疼": "とう", "鬢": "びん", "鬱": "うつ", "咬": "こう", "靱": "じん", "兌": "だ", "厥": "けつ", "竅": "きょう", "闕": "けつ", "膩": "じ", "瘀": "お", "臂": "ひ", "顱": "ろ", "漿": "しょう", "蹻": "きょう", "厲": "れい", "杼": "じょ", "跗": "ふ", "蠡": "れい", "嘔": "おう", "痒": "よう", "膺": "よう", "髀": "ひ", "竇": "とく", "秉": "へい", "顴": "けん", "睛": "せい", "膂": "りょ", "殷": "いん", "魄": "はく", "譩": "い", "譆": "き", "踵": "しょう", "彧": "いく", "瀆": "とく", "濼": "れき", "牖": "ゆう", "瘈": "けい", "絲": "し", "頷": "がん", "釐": "り", "輒": "ちょう", "瘂": "あ", "顖": "しん", "齦": "ぎん", "璇": "せん", "璣": "き", "闌": "らん", "腑": "ふ", "吞": "どん", "攣": "れん", "疱": "ほう", "涎": "ぜん", "瘍": "よう", "瀉": "しゃ", "楔": "けつ", "暈": "うん", "臀": "でん", "膵": "すい", "瘡": "そう", "疸": "だん", "盪": "とう", "瞼": "けん", "癬": "せん", "跛": "は", "疽": "そ", "蠕": "ぜん", "熄": "そく", "蘊": "うん", "躁": "そう", "祛": "きょ", "眩": "げん", "痙": "けい", "嗜": "し", "嗽": "そう", "嚥": "えん", "姜": "きょう", "婢": "ひ", "屏": "へい", "已": "い", "朮": "じゅつ", "杞": "こ", "棗": "そう", "滲": "しん", "炙": "しゃ", "疳": "かん", "痹": "ひ", "眦": "し", "羚": "れい", "翹": "ぎょう", "耆": "ぎ", "胖": "はん", "膠": "きょう", "芍": "しゃく", "苡": "い", "茯": "ぶく", "茱": "しゅ", "茵": "いん", "茹": "じょ", "萸": "ゆ", "蒿": "こう", "蔞": "ろう", "蔯": "ちん", "薏": "よく", "薤": "がい", "藿": "かく", "虧": "き", "赭": "しゃ", "逍": "しょう", "遙": "よう", "鉤": "こう", "鵞": "が"};
+const RB={"眩暈": "めまい", "痙攣": "けいれん", "刺鍼": "ししん", "鍼灸": "しんきゅう", "臍": "へそ", "兪": "ゆ", "棘": "きょく", "脾": "ひ", "髎": "りょう", "脘": "かん", "窩": "か", "腱": "けん", "橈": "とう", "郄": "げき", "膀": "ぼう", "胱": "こう", "趾": "し", "痰": "たん", "翳": "えい", "膻": "だん", "痺": "ひ", "崑": "こん", "崙": "ろん", "鍼": "しん", "滎": "えい", "腋": "えき", "脛": "けい", "腓": "ひ", "攅": "さん", "犢": "とく", "膈": "かく", "肓": "こう", "喘": "ぜん", "顆": "か", "臑": "じゅ", "夾": "きょう", "悸": "き", "髃": "ぐう", "墟": "きょ", "疝": "せん", "疼": "とう", "鬢": "びん", "鬱": "うつ", "咬": "こう", "靱": "じん", "兌": "だ", "厥": "けつ", "竅": "きょう", "闕": "けつ", "膩": "じ", "瘀": "お", "臂": "ひ", "顱": "ろ", "漿": "しょう", "蹻": "きょう", "厲": "れい", "杼": "じょ", "跗": "ふ", "蠡": "れい", "嘔": "おう", "痒": "よう", "膺": "よう", "髀": "ひ", "竇": "とく", "秉": "へい", "顴": "けん", "睛": "せい", "膂": "りょ", "殷": "いん", "魄": "はく", "譩": "い", "譆": "き", "踵": "しょう", "彧": "いく", "瀆": "とく", "濼": "れき", "牖": "ゆう", "瘈": "けい", "絲": "し", "頷": "がん", "釐": "り", "輒": "ちょう", "瘂": "あ", "顖": "しん", "齦": "ぎん", "璇": "せん", "璣": "き", "闌": "らん", "腑": "ふ", "吞": "どん", "攣": "れん", "疱": "ほう", "涎": "ぜん", "瘍": "よう", "瀉": "しゃ", "楔": "けつ", "暈": "うん", "臀": "でん", "膵": "すい", "瘡": "そう", "疸": "だん", "盪": "とう", "瞼": "けん", "癬": "せん", "跛": "は", "疽": "そ", "蠕": "ぜん", "熄": "そく", "蘊": "うん", "躁": "そう", "祛": "きょ", "眩": "げん", "痙": "けい", "嗜": "し", "嗽": "そう", "嚥": "えん", "姜": "きょう", "婢": "ひ", "屏": "へい", "已": "い", "朮": "じゅつ", "杞": "こ", "棗": "そう", "滲": "しん", "炙": "しゃ", "疳": "かん", "痹": "ひ", "眦": "し", "羚": "れい", "翹": "ぎょう", "耆": "ぎ", "胖": "はん", "膠": "きょう", "芍": "しゃく", "苡": "い", "茯": "ぶく", "茱": "しゅ", "茵": "いん", "茹": "じょ", "萸": "ゆ", "蒿": "こう", "蔞": "ろう", "蔯": "ちん", "薏": "よく", "薤": "がい", "藿": "かく", "虧": "き", "赭": "しゃ", "逍": "しょう", "遙": "よう", "鉤": "こう", "鵞": "が", "鹹": "かん", "徴": "ち", "噦": "えつ", "慄": "りつ", "涕": "てい", "臊": "そう", "腥": "せい", "呻": "しん", "哭": "こく", "癸": "き"};
 let rbOn=true;try{rbOn=localStorage.getItem("tsr")!=="0"}catch(e){}
 const RBRE=new RegExp(Object.keys(RB).sort((a,b)=>b.length-a.length).join("|"),"g");
 function rubyTxt(t){let o="",i=0,m;RBRE.lastIndex=0;while((m=RBRE.exec(t))){o+=esc(t.slice(i,m.index))+`<ruby>${m[0]}<rt>${RB[m[0]]}</rt></ruby>`;i=m.index+m[0].length}return o+esc(t.slice(i))}
@@ -1529,8 +1590,40 @@ function GRV(m){const G=st.v=="d"?DP:CP,lab=st.v=="d"?"診療科":"訴えの種�
 const zmH=s=>{const cs=(ZM[s.n]||[]).map(n=>ZH.find(z=>z.n==n)).filter(Boolean);if(!cs.length)return"";
  const fs=st.fs||[],items=z=>z.sig.split("、").map(x=>x.trim()).filter(Boolean),all=[...new Set(cs.flatMap(items))];
  const sc=cs.map((z,i)=>{const it=items(z);return{z,mt:it.filter(x=>fs.includes(x)).length,n:it.length,i}}).sort((a,b)=>b.mt-a.mt||a.i-b.i);
- return`<h2>考えられる証(鑑別の候補)</h2><div class="sub">見られる所見をタップすると、一致の多い証が上に来ます。</div><div class="chips">${all.map(x=>`<button class="chip${fs.includes(x)?" on":""}" data-f="${x}">${x}</button>`).join("")}${fs.length?`<button class="chip" data-fc="1">クリア</button>`:""}</div><div class="list">${sc.map(o=>`<div class="card" data-z="${o.z.n}"><span class="nm">${o.z.n}</span> <small>${o.z.tx}</small>${fs.length?`<span class="tag">一致 ${o.mt}/${o.n}</span>`:""}<div class="sub">${o.z.sig}</div></div>`).join("")}</div><div class="sub">※ 弁証の候補を挙げるものです。四診(望聞問切)による判断に置き換わるものではありません。</div>`};
+ return`<h2>考えられる証(鑑別の候補)</h2><div class="sub">見られる所見をタップすると、一致の多い証が上に来ます。</div><div class="chips">${all.map(x=>`<button class="chip${fs.includes(x)?" on":""}" data-f="${x}">${x}</button>`).join("")}${fs.length?`<button class="chip" data-fc="1">クリア</button>`:""}</div><div class="list">${sc.map(o=>`<div class="card" data-z="${o.z.n}"><span class="nm">${o.z.n}</span> <small>${o.z.tx}</small>${fs.length?`<span class="tag">一致 ${o.mt}/${o.n}</span>`:""}<div class="sub">${o.z.sig}</div><div class="sub">難経六十九難: ${nzS(o.z)}</div></div>`).join("")}</div><div class="sub">※ 弁証の候補を挙げるものです。四診(望聞問切)による判断に置き換わるものではありません。</div>`};
 const zsH=z=>{const ss=SY.filter(s=>(ZM[s.n]||[]).includes(z.n));return ss.length?`<h2>この証が関わりやすい症状</h2><div class="chips">${ss.map(s=>`<button class="chip" data-s="${s.n}">${s.n}</button>`).join("")}</div>`:""};
+const ZN={LU:"肺",LI:"大腸",ST:"胃",SP:"脾",HT:"心",SI:"小腸",BL:"膀胱",KI:"腎",PC:"心包",TE:"三焦",GB:"胆",LR:"肝"};
+const MEL={LU:"金",LI:"金",ST:"土",SP:"土",HT:"火",SI:"火",BL:"水",KI:"水",PC:"火",TE:"火",GB:"木",LR:"木"};
+const MOT={"木":"水","火":"木","土":"火","金":"土","水":"金"},SON={"木":"火","火":"土","土":"金","金":"水","水":"木"};
+const YINK={"木":"LR","火":"HT","土":"SP","金":"LU","水":"KI"},YANK={"木":"GB","火":"SI","土":"ST","金":"LI","水":"BL"};
+const hs=(c,e)=>{const p=Object.values(PT).find(x=>/^[A-Z]+\d+$/.test(x.c)&&x.c.replace(/\d+$/,"")==c&&(TG[x.n]||"").includes("・"+e+")"));return p&&p.n};
+const nbs=(c,k)=>{const e=MEL[c],t=k=="虚"?MOT[e]:SON[e],yin=["LU","SP","HT","KI","PC","LR"].includes(c),oc=(yin?YINK:YANK)[t];return[hs(c,t),hs(oc,t)].filter(Boolean)};
+const nzS=z=>{const a=NJ[z.n];if(!a)return"";return a.t.map(([c,k])=>k=="経"?"以経取之":`${ZN[c]}${k}→${k=="虚"?"補":"瀉"} ${nbs(c,k).join("・")}`).join(" / ")};
+const nzH=z=>{const a=NJ[z.n];if(!a)return"";return`<h2>難経六十九難の配穴(補母瀉子)</h2>${a.t.map(([c,k])=>k=="経"?`<div class="sub">痛む経絡を取ります(以経取之)。虚実がはっきりしない場合は、病んでいる経の穴を用います。</div>`:`<div class="set"><b>${ZN[c]}${k}証 → ${k=="虚"?"母を補う":"子を瀉す"}</b><div class="chips">${nbs(c,k).map(chip).join("")}</div><div class="sub">${ZN[c]}(${MEL[c]})の${k=="虚"?"母は"+MOT[MEL[c]]+"。本経と母経の"+MOT[MEL[c]]+"穴を補います。":"子は"+SON[MEL[c]]+"。本経と子経の"+SON[MEL[c]]+"穴を瀉します。"}</div></div>`).join("")}${a.n?`<div class="sub">${a.n}</div>`:""}<div class="sub">※ 難経六十九難の原則を当てはめた例です。実際の虚実や取る経は、脈診・腹診などで決めます。</div>`};
+const YYS=[{n:"陽盛(実熱)",d:"熱・実・興奮。発熱、口渇、顔面紅潮、便秘、尿が濃い、脈数など。熱を清し、実を瀉します。",z:["肝火上炎","心火亢盛","胃熱","湿熱","膀胱湿熱","痰熱","熱痺","風熱外感","肝陽上亢"],s:["高血圧傾向","歯痛","口内炎","帯状疱疹","便秘","ものもらい・結膜炎"]},
+{n:"陰盛(実寒)",d:"寒・実。悪寒、冷痛、温めると軽減、白く薄い痰や尿、脈遅緊など。寒を散じ、温めます(灸)。",z:["寒湿","寒凝胞宮","風寒外感","風寒犯肺","風寒湿痺"],s:["腹痛","生理痛","下痢","膝痛","風邪","寝違え"]},
+{n:"陽虚・気虚(虚寒)",d:"陽気の不足。冷え、倦怠、自汗、軟便、頻尿、むくみ、脈弱など。陽気を補い、温めます。",z:["腎陽虚","脾腎陽虚","脾胃虚寒","脾気虚","心気虚","肺気虚","腎気不固","中気下陥"],s:["冷え","倦怠感","頻尿・尿漏れ","むくみ","胃下垂","夜尿症"]},
+{n:"陰虚(虚熱)",d:"陰液の不足。ほてり、寝汗、口の乾き、不眠、舌紅少苔、脈細数など。陰を補い、熱を冷まします。",z:["腎陰虚","肝腎陰虚","陰虚火旺","肺陰虚","胃陰虚","気陰両虚","心腎不交"],s:["更年期症状","多汗・寝汗","不眠","耳鳴り","シェーグレン症候群"]},
+{n:"表証(外感の初期)",d:"悪寒・発熱・頭痛・脈浮など。邪を表から散らします(解表)。",z:["風寒外感","風熱外感","営衛不和","風寒犯肺"],s:["風邪","鼻づまり","咳・喉の痛み","頭痛"]}];
+const tyH=z=>{const g=YYS.filter(x=>x.z.includes(z.n)).map(x=>x.n),a=NJ[z.n],es=a?[...new Set(a.t.filter(x=>MEL[x[0]]).map(x=>MEL[x[0]]+"("+ZN[x[0]]+")"))]:[];if(!g.length&&!es.length)return"";return`<h2>陰陽・五行の位置づけ</h2><div class="chips">${g.map(x=>`<span class="tag" style="margin:0 6px 6px 0">${x}</span>`).join("")}${es.map(x=>`<span class="tag" style="margin:0 6px 6px 0">五行 ${x}</span>`).join("")}</div>`};
+const GYO=[["五臓","肝","心","脾","肺","腎"],["五腑","胆","小腸","胃","大腸","膀胱"],["五官","目","舌","口","鼻","耳・二陰"],["五体","筋","血脈","肌肉","皮毛","骨"],["五華","爪","面色","唇","毛","髪"],["五液","涙","汗","涎","涕","唾"],["五神","魂","神","意","魄","志"],["五志","怒","喜","思","憂(悲)","恐(驚)"],["五色","青","赤","黄","白","黒"],["五味","酸","苦","甘","辛","鹹"],["五季","春","夏","長夏","秋","冬"],["五方","東","南","中央","西","北"],["五気","風","暑(熱)","湿","燥","寒"],["五音","角","徴","宮","商","羽"],["五声","呼","笑","歌","哭","呻"],["五変","握","憂","噦","咳","慄"],["五臭","臊","焦","香","腥","腐"],["十干","甲・乙","丙・丁","戊・己","庚・辛","壬・癸"],["五兪穴(陰経)","井","滎","兪","経","合"],["五兪穴(陽経)","兪","経","合","井","滎"]];
+const FXZ={"木":["肝鬱気滞","肝火上炎","肝陽上亢","肝血虚","肝風内動","肝胃不和","肝脾不和","少陽枢機不利"],"火":["心火亢盛","心脾両虚","心気虚","心腎不交","心血瘀阻"],"土":["脾気虚","痰湿","食積","胃熱","湿熱","寒湿","脾胃虚寒","水湿内停","脾不統血","中気下陥","胃陰虚"],"金":["肺気虚","肺陰虚","風寒犯肺","痰濁阻肺","風熱外感","風寒外感","衛気不固","肺脾気虚"],"水":["腎陽虚","腎陰虚","腎精不足","腎気不固","腎不納気","膀胱湿熱","脾腎陽虚","肝腎陰虚"]};
+const FXS={"木":["眼精疲労","こむら返り","片頭痛","肋間神経痛","月経前症候群","乳房の張り","めまい"],"火":["不眠","動悸・不安・イライラ","口内炎","多汗・寝汗","不安・パニック","狭心症"],"土":["食欲不振","胃痛・胃もたれ","下痢","むくみ","倦怠感","胃下垂"],"金":["咳・喉の痛み","鼻づまり","風邪","喘息・息苦しさ","長引く咳","掻痒症"],"水":["腰痛","耳鳴り","難聴","頻尿・尿漏れ","冷え","脱毛・薄毛","夜尿症"]};
+const tbl=(head,rows)=>`<div class="tw"><table class="tb"><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th>${c}</th>`).join("")}</tr>`).join("")}</table></div>`;
+const chp=(n,a)=>`<button class="chip" data-${a}="${n}">${n}</button>`;
+function RV(m){const rm=st.rm||"y";
+ let h=`<div class="scr">${[["y","陰陽"],["g","五行"],["n","難経六十九難"]].map(([k,t])=>`<button class="chip${rm==k?" on":""}" data-rm="${k}">${t}</button>`).join("")}</div>`;
+ if(rm=="y")h+=`<h2>陰陽の対応表</h2>${tbl(["","陽","陰"],[["自然","天・日・昼・春夏","地・月・夜・秋冬"],["性質","火・熱・明・動","水・寒・暗・静"],["方向","上・外・上昇","下・内・下降"],["人体の部位","上半身・背部・体表・四肢外側","下半身・腹部・体内・四肢内側"],["臓腑","六腑","五臓"],["気血","気(機能)・衛気","血(物質)・営気"],["経脈","督脈・陽経","任脈・陰経"],["病態","実・熱・表・急性・亢進","虚・寒・裏・慢性・低下"]])}
+ <h2>三陰三陽と表裏</h2>${tbl(["","手の経","足の経","表裏"],[["太陽","小腸経","膀胱経","少陰"],["陽明","大腸経","胃経","太陰"],["少陽","三焦経","胆経","厥陰"],["太陰","肺経","脾経","陽明"],["少陰","心経","腎経","太陽"],["厥陰","心包経","肝経","少陽"]])}
+ <div class="sub">四肢での並び(陽経)は前から陽明・少陽・太陽、(陰経)は前から太陰・厥陰・少陰です。下肢内側の内果上8寸より下では、厥陰が前・太陰が中になります。表裏の組合せは、肺と大腸、脾と胃、心と小腸、腎と膀胱、心包と三焦、肝と胆です。</div>
+ <h2>陰陽の失調と証・症状</h2>${YYS.map(g=>`<div class="set"><b>${g.n}</b><div class="sub">${g.d}</div><div class="chips">${g.z.filter(n=>ZH.some(z=>z.n==n)).map(n=>chp(n,"z")).join("")}</div><div class="chips">${g.s.filter(n=>SY.some(s=>s.n==n)).map(n=>chp(n,"s")).join("")}</div></div>`).join("")}`;
+ else if(rm=="g")h+=`<h2>五行の対応表</h2>${tbl(["","木","火","土","金","水"],GYO)}<div class="sub">相生は 木→火→土→金→水→木、相克は 木→土→水→火→金→木 の向きです。生じる側を母、生じられる側を子と呼び、母子関係は難経六十九難の補母瀉子の基礎になります。相火(心包・三焦)は火に属します。</div>
+ <h2>五行ごとの証・症状</h2>${["木","火","土","金","水"].map(e=>`<div class="set"><b>${e}(${GYO[0][["木","火","土","金","水"].indexOf(e)+1]}・${GYO[1][["木","火","土","金","水"].indexOf(e)+1]})</b><div class="chips">${FXZ[e].filter(n=>ZH.some(z=>z.n==n)).map(n=>chp(n,"z")).join("")}</div><div class="chips">${FXS[e].filter(n=>SY.some(s=>s.n==n)).map(n=>chp(n,"s")).join("")}</div></div>`).join("")}`;
+ else{const rows=Object.keys(ZN).map(c=>{const e=MEL[c];return[`${ZN[c]}(${e})`,nbs(c,"虚").map(n=>chp(n,"p")).join(""),nbs(c,"実").map(n=>chp(n,"p")).join("")]});
+  h+=`<h2>難経六十九難</h2><div>「虚する者は其の母を補い、実する者は其の子を瀉す。まず之を補い、然る後に之を瀉すべし。虚せず実せざるは、経を以て之を取る。」</div><div class="sub">虚証は、その経の五行を生じる母にあたる穴を補い、実証は、その経が生じる子にあたる穴を瀉します。虚実がはっきりしない(正経の自病)場合は、病んでいる経の穴を取ります(以経取之)。ここでは、本経の穴と、母経(子経)の同じ五行の穴を組み合わせて示します。</div>
+  <h2>十二経の補母瀉子の穴</h2>${tbl(["経","虚→補(母)","実→瀉(子)"],rows)}<div class="sub">穴は、各経の五兪穴の五行(要穴区分)から自動で求めています。</div>
+  <h2>証ごとの配穴(症状・証と対応)</h2><div class="list">${ZH.map(z=>`<div class="card" data-z="${z.n}"><span class="nm">${z.n}</span><div class="sub">${nzS(z)||"対応未登録"}</div></div>`).join("")}</div>`}
+ m.innerHTML=h}
 function render0(){
  document.querySelectorAll(".tabs button").forEach(b=>b.className=b.dataset.t==st.tab?"on":"");
  const m=$("#main"),inner=st.sym||st.zh||st.pt||st.lz||st.at;
@@ -1551,7 +1644,7 @@ function render0(){
   ${body(s.pts)}<h2>関連する経穴</h2><div class="list">${s.pts.map(pcard).join("")}</div>`;return}
  if(st.zh){const z=ZH.find(x=>x.n==st.zh);
   m.innerHTML=`<button class="back" data-back>‹ 証一覧</button><div class="nm" style="font-size:26px">${z.n}</div><div class="sub">別名: ${z.syn}</div>
-  <h2>主な所見</h2><div>${z.sig}</div><h2>治法</h2><div>${z.tx}</div>${z.kp.length?`<h2>漢方製剤(参考)</h2><div class="chips">${z.kp.map(k=>`<span class="tag" style="margin:0 6px 6px 0">${k}</span>`).join("")}</div><div class="sub">※ 証に対応する代表的な方剤名です。日本の医療用エキス製剤にない中医学の方剤を含みます。実際の処方は弁証と禁忌を確認のうえ、処方権のある方が判断します。</div>`:""}${zsH(z)}<h2>配穴例</h2><div class="chips">${z.pts.map(chip).join("")}</div>
+  <h2>主な所見</h2><div>${z.sig}</div><h2>治法</h2><div>${z.tx}</div>${z.kp.length?`<h2>漢方製剤(参考)</h2><div class="chips">${z.kp.map(k=>`<span class="tag" style="margin:0 6px 6px 0">${k}</span>`).join("")}</div><div class="sub">※ 証に対応する代表的な方剤名です。日本の医療用エキス製剤にない中医学の方剤を含みます。実際の処方は弁証と禁忌を確認のうえ、処方権のある方が判断します。</div>`:""}${zsH(z)}${tyH(z)}${nzH(z)}<h2>配穴例</h2><div class="chips">${z.pts.map(chip).join("")}</div>
   ${body(z.pts)}<h2>経穴</h2><div class="list">${z.pts.map(pcard).join("")}</div>`;return}
  if(st.tab==1&&(st.v=="d"||st.v=="c")){GRV(m)}
  else if(st.tab==1){const r=SY.filter(s=>(!q||kana(s.n+","+s.syn).includes(q))&&(!st.w||s.who==st.w));
@@ -1562,11 +1655,12 @@ function render0(){
   const r=Object.values(PT).filter(p=>(!q||kana([p.n,p.r,p.c,mer(p.c),tg(p.n)].join(",")).includes(q))&&(!st.m||p.c.slice(0,2)==st.m)&&(!st.g||tg(p.n).includes(st.g)));
   m.innerHTML=`<div class="scr">${Object.keys(MER).map(k=>`<button class="chip${st.m==k?" on":""}" data-m="${k}">${MER[k]}</button>`).join("")}</div><div class="scr">${gs.map(([a,b])=>`<button class="chip${st.g==b?" on":""}" data-g="${b}">${a}</button>`).join("")}</div><div class="sub">${r.length}穴</div><div class="list">${r.map(p=>pcard(p.n)).join("")||"<p class=sub>該当なし</p>"}</div>`}
  else if(st.tab==4){LZV(m)}
- else{m.innerHTML=`<p class="sub">1行1件、区切りは「|」。保存するとこの端末に残ります。</p>`+[["pt","経穴(名|読み|記号|位置|注意)"],["sy","症状(名|同義語,..|穴,..|配穴名:穴+穴:狙い;..|WHO区分1か2(省略可)|注意(省略可))"],["zh","証(名|別名|所見|治法|穴,..|漢方,..(省略可))"],["tg","要穴区分(穴|区分,..)"],["dp","診療科(科名|症状,..)"],["cp","訴えの種類(分類名|症状,..)"],["zm","症状と証の対応(症状|証,..)"]].map(([k,t])=>`<h2>${t}</h2><textarea class="ed" data-k="${k}">${esc(cur[k])}</textarea>`).join("")+`<div class="chips" style="margin-top:12px"><button class="chip" data-save>保存</button><button class="chip" data-reset>初期データに戻す</button></div><h2>バックアップ(データとメモ)</h2><div class="chips"><button class="chip" data-exp>書き出す</button><button class="chip" data-imp>読み込む</button></div><textarea id="bk" placeholder="書き出し結果がここに出ます。読み込むときは貼り付けて「読み込む」"></textarea><div id="msg" class="sub"></div>`}
+ else if(st.tab==5){RV(m)}
+ else{m.innerHTML=`<p class="sub">1行1件、区切りは「|」。保存するとこの端末に残ります。</p>`+[["pt","経穴(名|読み|記号|位置|注意)"],["sy","症状(名|同義語,..|穴,..|配穴名:穴+穴:狙い;..|WHO区分1か2(省略可)|注意(省略可))"],["zh","証(名|別名|所見|治法|穴,..|漢方,..(省略可))"],["tg","要穴区分(穴|区分,..)"],["dp","診療科(科名|症状,..)"],["cp","訴えの種類(分類名|症状,..)"],["zm","症状と証の対応(症状|証,..)"],["nj","難経六十九難の対応(証|経コード:虚/実/経,..|備考)"]].map(([k,t])=>`<h2>${t}</h2><textarea class="ed" data-k="${k}">${esc(cur[k])}</textarea>`).join("")+`<div class="chips" style="margin-top:12px"><button class="chip" data-save>保存</button><button class="chip" data-reset>初期データに戻す</button></div><h2>バックアップ(データとメモ)</h2><div class="chips"><button class="chip" data-exp>書き出す</button><button class="chip" data-imp>読み込む</button></div><textarea id="bk" placeholder="書き出し結果がここに出ます。読み込むときは貼り付けて「読み込む」"></textarea><div id="msg" class="sub"></div>`}
 }
 function render(){render0();const b=$("#rbt");if(b)b.textContent=rbOn?"ルビ:入":"ルビ:切";try{ruby($("#main"))}catch(e){}}
 document.addEventListener("click",e=>{
- const t=e.target.closest("[data-p],[data-s],[data-z],[data-t],[data-v],[data-gp],[data-gpb],[data-f],[data-fc],[data-mm],[data-w],[data-lz],[data-at],[data-lm],[data-m],[data-g],[data-back],[data-save],[data-reset],[data-exp],[data-imp]");if(!t)return;
+ const t=e.target.closest("[data-p],[data-s],[data-z],[data-t],[data-rm],[data-v],[data-gp],[data-gpb],[data-f],[data-fc],[data-mm],[data-w],[data-lz],[data-at],[data-lm],[data-m],[data-g],[data-back],[data-save],[data-reset],[data-exp],[data-imp]");if(!t)return;
  const d=t.dataset,msg=s=>{$("#msg").textContent=s};
  if(d.save!==undefined){document.querySelectorAll(".ed").forEach(x=>cur[x.dataset.k]=x.value);try{localStorage.setItem("tsd",JSON.stringify(cur))}catch(err){}parse();msg("保存しました");return}
  if(d.reset!==undefined){if(!st.rc){st.rc=1;msg("もう一度押すと初期化します(メモは残ります)");return}st.rc=0;try{localStorage.removeItem("tsd")}catch(err){}load();render();return}
@@ -1581,6 +1675,7 @@ document.addEventListener("click",e=>{
  else if(d.lz){st.pt=null;st.sym=null;st.zh=null;st.at=null;st.tab=4;st.lz=d.lz}
  else if(d.at){st.pt=null;st.sym=null;st.zh=null;st.lz=null;st.tab=4;st.at=d.at}
  else if(d.lm){st.lm=d.lm}
+ else if(d.rm){st.rm=d.rm}
  else if(d.v){st.v=d.v;st.gp=null;st.sym=null}
  else if(d.gp){st.gp=d.gp}
  else if(d.gpb!==undefined){st.gp=null}
